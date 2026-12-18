@@ -52,4 +52,940 @@
 
     .header-title {
       margin: 0;
-      font-size
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .header-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      background: var(--safe-bg);
+      color: var(--safe);
+      border: 1px solid #D3E4D7;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 14px 126px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(74, 63, 53, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flight-box {
+      background: var(--soft);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .flight-box:last-child { margin-bottom: 0; }
+    .flight-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #FFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .flight-row { font-weight: 700; font-size: 14.5px; }
+    .flight-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .transit-note {
+      margin: 7px 0;
+      padding: 7px 9px;
+      background: #FFF;
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .hotel-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .hotel-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .hotel-name { font-weight: 700; font-size: 14.5px; }
+    .hotel-sub { font-size: 12.5px; color: var(--muted); }
+
+    .btn-link, .btn-small, .btn-primary, .btn-secondary, .btn-danger {
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .btn-link {
+      background: var(--soft);
+      color: var(--text);
+      padding: 6px 10px;
+      font-size: 12px;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+    }
+    .btn-small {
+      background: var(--soft);
+      color: var(--text);
+      padding: 5px 10px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFF;
+      padding: 11px 14px;
+      font-size: 14.5px;
+      width: 100%;
+    }
+    .btn-primary:active { background: var(--accent-dark); }
+    .btn-secondary {
+      background: var(--soft);
+      color: var(--text);
+      padding: 10px 14px;
+      font-size: 14px;
+      width: 100%;
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      padding: 5px 9px;
+      font-size: 12px;
+    }
+
+    .day-badge {
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+
+    .itinerary-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-bottom: 8px;
+      background: #FFFDFB;
+    }
+    .itinerary-item:last-child { margin-bottom: 0; }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .item-time {
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .item-title {
+      flex: 1;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .item-thumb {
+      width: 38px;
+      height: 38px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .item-details {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .itinerary-item.open .item-details { display: block; }
+    .item-photo-full {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: block;
+    }
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+      justify-content: flex-end;
+    }
+
+    .banner {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid #F2D2C7;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #FFF;
+      border-color: var(--accent);
+    }
+
+    .place-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: #FFF;
+      margin-bottom: 10px;
+    }
+    .place-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .place-name { font-weight: 700; font-size: 15px; }
+    .place-tags { font-size: 11.5px; color: var(--accent-dark); font-weight: 600; margin-top: 2px; }
+    .place-desc { font-size: 13px; color: var(--muted); margin: 6px 0 8px; }
+
+    .form-group { margin-bottom: 10px; }
+    .form-row { display: flex; gap: 8px; }
+    .form-row > * { flex: 1; }
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 14.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: #FFF;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .summary-box {
+      background: var(--soft);
+      border-radius: 12px;
+      padding: 11px;
+      text-align: center;
+    }
+    .summary-label { font-size: 12px; color: var(--muted); }
+    .summary-val { font-size: 18px; font-weight: 800; margin-top: 2px; }
+    .settle-box {
+      background: var(--safe-bg);
+      color: #365C40;
+      border: 1px solid #D3E4D7;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .expense-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .expense-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .expense-main { flex: 1; }
+    .expense-title { font-weight: 700; font-size: 14px; }
+    .expense-meta { font-size: 12px; color: var(--muted); }
+    .expense-amt { text-align: right; font-weight: 700; font-size: 14px; }
+    .receipt-thumb {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .vault-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .vault-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFF;
+    }
+    .vault-img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+    .vault-info {
+      padding: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .vault-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .progress-bar-bg {
+      background: var(--soft);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin: 6px 0 4px;
+    }
+    .progress-bar-fill {
+      background: var(--safe);
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .check-row:last-child { border-bottom: none; }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex: 1;
+      font-size: 14px;
+      cursor: pointer;
+      margin: 0;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .check-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      margin: 0;
+    }
+    .check-label.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.98);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: calc(88px + env(safe-area-inset-bottom));
+      padding: 10px 44px calc(18px + env(safe-area-inset-bottom)) 44px;
+      box-shadow: 0 -4px 16px rgba(74, 63, 53, 0.06);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 4px;
+      flex: 1;
+      cursor: pointer;
+    }
+    .nav-btn .nav-icon {
+      font-size: 24px;
+      line-height: 1;
+    }
+    .nav-btn.active {
+      color: var(--accent-dark);
+      font-weight: 800;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-content {
+      background: #FFF;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      padding: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1 class="header-title">2027 峴港・會安</h1>
+      <p class="header-sub">1/1(五) – 1/6(三)｜Peko &amp; 謝博安</p>
+    </div>
+    <span class="status-badge" id="saveStatus">● 離線可用・已儲存</span>
+  </header>
+
+  <main class="container">
+    <!-- Tab 1: 行程 -->
+    <section id="tab-itinerary" class="tab-panel active">
+      <div class="card">
+        <h2 class="card-title">✈️ 航班資訊</h2>
+        <div class="flight-box">
+          <span class="flight-tag">去程 2027/01/01 (五)</span>
+          <div class="flight-row">07:45 TPE T2 → 10:25 SGN T2</div>
+          <div class="flight-meta">VN571 / A321 超級輕選經濟艙</div>
+          <div class="transit-note">轉機提示：胡志明市 SGN 需由 T2 國際航廈前往 T3 國內航廈（建議預留 3 小時轉機時間）</div>
+          <div class="flight-row">13:30 SGN T3 → 14:50 DAD T1</div>
+          <div class="flight-meta">VN132 / A321 輕選經濟艙</div>
+        </div>
+        <div class="flight-box">
+          <span class="flight-tag">回程 2027/01/06 (三)</span>
+          <div class="flight-row">13:05 DAD T1 → 14:40 SGN T3</div>
+          <div class="flight-meta">VN127 / A321 超級輕選經濟艙</div>
+          <div class="transit-note">轉機提示：需由 SGN T3 國內航廈前往 T2 國際航廈辦理出境</div>
+          <div class="flight-row">16:45 SGN T2 → 21:10 TPE T2</div>
+          <div class="flight-meta">VN570 / A321 超級輕選經濟艙</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">🏨 住宿飯店</h2>
+        <div class="hotel-row">
+          <div>
+            <div class="hotel-name">Awaken Danang Hotel</div>
+            <div class="hotel-sub">1/1–1/4 美溪沙灘（3晚）</div>
+          </div>
+          <button class="btn-link" onclick="openMap('Awaken Danang Hotel')">Google 地圖</button>
+        </div>
+        <div class="hotel-row">
+          <div>
+            <div class="hotel-name">Hoi An Moon Premium Boutique Hotel &amp; Spa</div>
+            <div class="hotel-sub">1/4–1/6 會安（2晚）</div>
+          </div>
+          <button class="btn-link" onclick="openMap('Hoi An Moon Premium Boutique Hotel & Spa')">Google 地圖</button>
+        </div>
+      </div>
+
+      <div id="itineraryList"></div>
+    </section>
+
+    <!-- Tab 2: 美食按摩 -->
+    <section id="tab-food" class="tab-panel">
+      <div class="banner">
+        貼心提醒：<strong>豬肉可以吃！</strong>點餐時只需留意避開 <strong>馬鈴薯、芹菜、肉桂</strong> 即可。
+      </div>
+      <div class="chips" id="foodFilters">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="峴港">峴港</button>
+        <button class="chip" data-filter="會安">會安</button>
+        <button class="chip" data-filter="美食">美食</button>
+        <button class="chip" data-filter="按摩">按摩</button>
+      </div>
+      <div id="foodList"></div>
+    </section>
+
+    <!-- Tab 3: 記帳分帳 -->
+    <section id="tab-expenses" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>💰 分帳總覽</span>
+          <div style="display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:500;">
+            <span>1 TWD =</span>
+            <input type="number" id="exchangeRate" value="780" style="width:74px;padding:4px 6px;font-size:13px;" />
+            <span>VND</span>
+          </div>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-box">
+            <div class="summary-label">總花費 (VND)</div>
+            <div class="summary-val" id="totalVND">0</div>
+          </div>
+          <div class="summary-box">
+            <div class="summary-label">總花費 (TWD)</div>
+            <div class="summary-val" id="totalTWD">0</div>
+          </div>
+        </div>
+        <div class="settle-box" id="settleResult">目前尚無支出紀錄</div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">＋ 新增支出</h2>
+        <div class="form-group">
+          <label>項目名稱</label>
+          <input type="text" id="expTitle" placeholder="例如：Mộc Quán 海鮮晚餐" />
+        </div>
+        <div class="form-row form-group">
+          <div>
+            <label>金額</label>
+            <input type="number" id="expAmount" placeholder="例如：500000" />
+          </div>
+          <div>
+            <label>幣別</label>
+            <select id="expCurrency">
+              <option value="VND">VND</option>
+              <option value="TWD">TWD</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row form-group">
+          <div>
+            <label>誰先付款</label>
+            <select id="expPayer">
+              <option value="Peko">Peko</option>
+              <option value="謝博安">謝博安</option>
+            </select>
+          </div>
+          <div>
+            <label>分帳方式</label>
+            <select id="expSplit">
+              <option value="even">均分</option>
+              <option value="Peko">Peko全付</option>
+              <option value="謝博安">博安全付</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="btn-secondary" style="cursor:pointer;text-align:center;">
+            📷 拍照辨識記帳（附收據縮圖）
+            <input type="file" id="expPhoto" accept="image/*" capture="environment" style="display:none;" />
+          </label>
+          <div id="expPhotoStatus" style="font-size:12px;color:var(--muted);margin-top:4px;text-align:center;"></div>
+        </div>
+        <button class="btn-primary" onclick="addExpense()">儲存支出</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">支出明細</h2>
+        <div id="expenseList"></div>
+      </div>
+    </section>
+
+    <!-- Tab 4: 憑證截圖 -->
+    <section id="tab-vault" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">＋ 上傳憑證截圖</h2>
+        <div class="form-row form-group">
+          <div>
+            <label>名稱 / 備註</label>
+            <input type="text" id="vaultLabel" placeholder="例如：電子機票、飯店確認單" />
+          </div>
+          <div>
+            <label>分類</label>
+            <select id="vaultCategory">
+              <option value="機票">機票</option>
+              <option value="飯店">飯店</option>
+              <option value="簽證">簽證</option>
+              <option value="保險">保險</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+        </div>
+        <label class="btn-primary" style="cursor:pointer;text-align:center;">
+          選擇截圖或拍照上傳
+          <input type="file" id="vaultFile" accept="image/*" style="display:none;" />
+        </label>
+      </div>
+      <div class="vault-grid" id="vaultGrid"></div>
+    </section>
+
+    <!-- Tab 5: 行李清單 -->
+    <section id="tab-packing" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>🧳 行李準備進度</span>
+          <span id="packingCount" style="font-size:13px;color:var(--muted);">0 / 0</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="packingBar"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="form-row">
+          <input type="text" id="newPackItem" placeholder="新增行李項目..." />
+          <select id="newPackCat" style="max-width:110px;">
+            <option value="證件與錢財">證件錢財</option>
+            <option value="電子產品">電子產品</option>
+            <option value="衣物配件">衣物配件</option>
+            <option value="美妝與藥品">美妝藥品</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+        <button class="btn-primary" style="margin-top:8px;" onclick="addPackingItem()">新增項目</button>
+      </div>
+
+      <div id="packingList"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="itinerary"><span class="nav-icon">📅</span><span>行程</span></button>
+    <button class="nav-btn" data-tab="food"><span class="nav-icon">🍜</span><span>美食按摩</span></button>
+    <button class="nav-btn" data-tab="expenses"><span class="nav-icon">💰</span><span>記帳分帳</span></button>
+    <button class="nav-btn" data-tab="vault"><span class="nav-icon">🖼️</span><span>憑證截圖</span></button>
+    <button class="nav-btn" data-tab="packing"><span class="nav-icon">🧳</span><span>行李清單</span></button>
+  </nav>
+
+  <!-- Modal: Add/Edit Itinerary -->
+  <div class="modal" id="itinModal">
+    <div class="modal-content">
+      <h3 style="margin:0 0 12px;" id="itinModalTitle">新增行程</h3>
+      <div class="form-group">
+        <label>時間</label>
+        <input type="text" id="mItinTime" placeholder="例如：14:00" />
+      </div>
+      <div class="form-group">
+        <label>行程名稱</label>
+        <input type="text" id="mItinTitle" placeholder="例如：韓江咖啡廳" />
+      </div>
+      <div class="form-group">
+        <label>備註</label>
+        <textarea id="mItinNote" rows="3" placeholder="交通方式、預約資訊或備註..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>連結網址（選填）</label>
+        <input type="url" id="mItinUrl" placeholder="例如：https://maps.app.goo.gl/... 或訂位／門票網址" />
+      </div>
+      <div class="form-group">
+        <label>景點照片（選填）</label>
+        <label class="btn-secondary" style="cursor:pointer;text-align:center;">
+          🖼️ 選擇照片上傳
+          <input type="file" id="mItinPhoto" accept="image/*" style="display:none;" />
+        </label>
+        <div id="mItinPhotoPreviewWrap" style="display:none;margin-top:8px;">
+          <img id="mItinPhotoPreview" style="width:100%;max-height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--border);" src="" alt="preview" />
+          <button type="button" class="btn-danger" style="margin-top:6px;" onclick="removeItinPhoto()">移除這張照片</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <button class="btn-secondary" onclick="closeModal('itinModal')">取消</button>
+        <button class="btn-primary" onclick="saveItineraryModal()">儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Fullscreen Image -->
+  <div class="modal" id="imgModal" onclick="closeModal('imgModal')">
+    <div class="modal-content" style="padding:10px;background:#FFF;" onclick="event.stopPropagation()">
+      <img id="modalPreviewImg" class="modal-img" src="" alt="preview" />
+      <button class="btn-secondary" style="margin-top:10px;" onclick="closeModal('imgModal')">關閉</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'danang_hoian_2027_v2';
+
+    const DEFAULT_ITINERARY = [
+      {
+        day: 1, date: '1/1 (五)', tag: '連假首日・出發',
+        items: [
+          { time: '04:45', title: '從三重出發前往桃園機場 T2', note: '預留車程約 45–50 分鐘，建議提前預約機場接送。', url: '', photo: '' },
+          { time: '05:45', title: '抵達桃園機場 T2 辦理報到', note: '越南航空 VN571 櫃檯掛行李與安檢出境。', url: '', photo: '' },
+          { time: '07:45', title: '起飛前往胡志明市 SGN T2', note: '10:25 抵達胡志明市 T2 國際航廈。', url: '', photo: '' },
+          { time: '10:25', title: 'SGN 轉機移動（T2 → T3）', note: '入境提領行李後，前往 T3 國內航廈重新托運與報到，預留約 3 小時較充裕。', url: '', photo: '' },
+          { time: '13:30', title: '起飛前往峴港 DAD T1', note: 'VN132 航班，14:50 抵達峴港國際機場國內航廈。', url: '', photo: '' },
+          { time: '15:30', title: 'Awaken Danang Hotel Check-in', note: '美溪沙灘飯店放行李稍作休息。', url: '', photo: '' },
+          { time: '17:00', title: '沿海沙灘漫步', note: '美溪沙灘夕陽散步拍照。', url: '', photo: '' },
+          { time: '18:30', title: '沿海活海鮮大排檔晚餐', note: '推薦 Hải Sản Bé Mặn 或 Mộc Quán Seafood。', url: '', photo: '' }
+        ]
+      },
+      {
+        day: 2, date: '1/2 (六)', tag: '連假',
+        items: [
+          { time: '09:30', title: '峴港粉紅大教堂', note: '拍照打卡地標，建議早一點避開人潮。', url: '', photo: '' },
+          { time: '11:00', title: '漢市場採買伴手禮', note: '可逛腰果、咖啡與編織包，記得先比價。', url: '', photo: '' },
+          { time: '14:30', title: '山茶半島靈應寺', note: '高聳觀音像，俯瞰整個峴港海岸線。', url: '', photo: '' },
+          { time: '18:30', title: '韓江夜景與市區按摩', note: '晚餐推薦 Madame Lân，飯後預約 Herbal Spa。', url: '', photo: '' }
+        ]
+      },
+      {
+        day: 3, date: '1/3 (日)', tag: '連假尾聲',
+        items: [
+          { time: '10:00', title: '市區特色咖啡館 (Cộng Cà Phê)', note: '必點招牌椰子冰沙咖啡。', url: '', photo: '' },
+          { time: '14:00', title: '享受飯店設施或海灘放空', note: '慢步調休息或去 Queen Spa 按摩。', url: '', photo: '' },
+          { time: '18:30', title: '韓江畔晚餐', note: '吃完往龍橋移動卡位。', url: '', photo: '' },
+                  { time: '19:00', title: '回飯店休息整理行李', note: '確認隔天返台班機與護照' }
+      ]
+    },
+    {
+      day: 4, date: '1/4 (一)', tag: '返程',
+      items: [
+        { time: '09:00', title: '退房前往峴港機場', note: '提前 2 小時抵達辦理登機' },
+        { time: '12:00', title: '搭機返台', note: '平安回家！' }
+      ]
+    }
+  ];
+
+  const STORAGE_KEY = 'danang_2027_data_v1';
+  let tripData = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || DEFAULT_DATA;
+  let editingTarget = null;
+  let currentPhotoData = '';
+
+  function saveData() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tripData));
+    } catch (e) {
+      alert('儲存空間已滿，建議刪除部分照片或改用較小的圖片');
+    }
+  }
+
+  function render() {
+    const app = document.getElementById('app');
+    if (!app) return;
+    let html = `
+      <header class="app-header">
+        <div>
+          <h1 class="header-title">2027 峴港・會安</h1>
+          <div style="font-size:12px;color:var(--muted);">1/1 – 1/4 旅遊行程</div>
+        </div>
+        <button onclick="resetData()" style="background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--muted);">重置</button>
+      </header>
+      <main style="padding:12px 16px 80px;">
+    `;
+    tripData.forEach((day, dIdx) => {
+      html += `
+        <section style="margin-bottom:20px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <span style="background:var(--accent, #C27956);color:#fff;font-weight:600;font-size:12px;padding:3px 8px;border-radius:6px;">Day ${day.day}</span>
+            <strong style="font-size:16px;">${day.date}</strong>
+            <span style="font-size:12px;color:var(--muted);">${day.tag || ''}</span>
+          </div>
+      `;
+      day.items.forEach((item, iIdx) => {
+        html += `
+          <div style="background:var(--card, #fff);border:1px solid var(--border, #E8DFD3);border-radius:12px;padding:12px;margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div>
+                <div style="font-size:12px;color:var(--accent, #C27956);font-weight:600;">${item.time}</div>
+                <div style="font-size:15px;font-weight:600;margin:2px 0;">${item.title}</div>
+                ${item.note ? `<div style="font-size:13px;color:var(--muted);margin-top:4px;">${item.note}</div>` : ''}
+                ${item.link ? `<div style="margin-top:6px;"><a href="${item.link}" target="_blank" style="font-size:12px;color:#2E6F95;text-decoration:none;">🔗 查看連結</a></div>` : ''}
+              </div>
+              <button onclick="openEdit(${dIdx}, ${iIdx})" style="background:var(--soft, #F4ECE1);border:none;border-radius:8px;padding:5px 10px;font-size:12px;color:var(--text);">編輯</button>
+            </div>
+            ${item.photo ? `<img src="${item.photo}" style="width:100%;border-radius:8px;margin-top:10px;display:block;max-height:260px;object-fit:cover;" />` : ''}
+          </div>
+        `;
+      });
+      html += `</section>`;
+    });
+    html += `</main>`;
+    app.innerHTML = html;
+  }
+
+  function openEdit(dIdx, iIdx) {
+    editingTarget = { dIdx, iIdx };
+    const item = tripData[dIdx].items[iIdx];
+    currentPhotoData = item.photo || '';
+    const modal = document.getElementById('editModal');
+    if (!modal) return;
+    document.getElementById('editTime').value = item.time || '';
+    document.getElementById('editTitle').value = item.title || '';
+    document.getElementById('editNote').value = item.note || '';
+    document.getElementById('editLink').value = item.link || '';
+    document.getElementById('photoPreview').src = currentPhotoData;
+    document.getElementById('photoPreview').style.display = currentPhotoData ? 'block' : 'none';
+    document.getElementById('removePhotoBtn').style.display = currentPhotoData ? 'inline-block' : 'none';
+    modal.style.display = 'flex';
+  }
+
+  function closeEdit() {
+    document.getElementById('editModal').style.display = 'none';
+    editingTarget = null;
+  }
+
+  function handlePhotoSelect(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const MAX_W = 800;
+        let w = img.width, h = img.height;
+        if (w > MAX_W) { h = Math.round(h * (MAX_W / w)); w = MAX_W; }
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        currentPhotoData = canvas.toDataURL('image/jpeg', 0.7);
+        document.getElementById('photoPreview').src = currentPhotoData;
+        document.getElementById('photoPreview').style.display = 'block';
+        document.getElementById('removePhotoBtn').style.display = 'inline-block';
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function removePhoto() {
+    currentPhotoData = '';
+    document.getElementById('photoPreview').style.display = 'none';
+    document.getElementById('removePhotoBtn').style.display = 'none';
+    document.getElementById('editPhoto').value = '';
+  }
+
+  function saveEdit() {
+    if (!editingTarget) return;
+    const { dIdx, iIdx } = editingTarget;
+    tripData[dIdx].items[iIdx] = {
+      time: document.getElementById('editTime').value.trim(),
+      title: document.getElementById('editTitle').value.trim(),
+      note: document.getElementById('editNote').value.trim(),
+      link: document.getElementById('editLink').value.trim(),
+      photo: currentPhotoData
+    };
+    saveData();
+    closeEdit();
+    render();
+  }
+
+  function resetData() {
+    if (confirm('確定要重置回預設行程嗎？已上傳的照片也會清除。')) {
+      localStorage.removeItem(STORAGE_KEY);
+      tripData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      render();
+    }
+  }
+
+  render();
+</script>
+
+<div id="editModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:100;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#fff;width:100%;max-width:420px;border-radius:16px;padding:18px;max-height:90vh;overflow-y:auto;">
+    <h3 style="margin:0 0 12px;font-size:17px;">編輯行程</h3>
+    <label style="font-size:12px;color:#666;">時間</label>
+    <input id="editTime" type="text" style="width:100%;padding:8px;margin:4px 0 10px;border:1px solid #ddd;border-radius:8px;" />
+    <label style="font-size:12px;color:#666;">行程名稱</label>
+    <input id="editTitle" type="text" style="width:100%;padding:8px;margin:4px 0 10px;border:1px solid #ddd;border-radius:8px;" />
+    <label style="font-size:12px;color:#666;">備註</label>
+    <textarea id="editNote" rows="2" style="width:100%;padding:8px;margin:4px 0 10px;border:1px solid #ddd;border-radius:8px;"></textarea>
+    <label style="font-size:12px;color:#666;">連結網址（選填）</label>
+    <input id="editLink" type="url" placeholder="https://..." style="width:100%;padding:8px;margin:4px 0 10px;border:1px solid #ddd;border-radius:8px;" />
+    <label style="font-size:12px;color:#666;display:block;margin-bottom:4px;">景點照片（選填）</label>
+    <input id="editPhoto" type="file" accept="image/*" onchange="handlePhotoSelect(event)" style="font-size:13px;margin-bottom:8px;" />
+    <button id="removePhotoBtn" type="button" onclick="removePhoto()" style="display:none;background:#fee;color:#c33;border:none;padding:4px 8px;border-radius:6px;font-size:12px;margin-bottom:8px;">移除照片</button>
+    <img id="photoPreview" style="display:none;width:100%;border-radius:8px;margin-bottom:10px;max-height:200px;object-fit:cover;" />
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+      <button type="button" onclick="closeEdit()" style="padding:8px 14px;border:1px solid #ddd;background:#fff;border-radius:8px;">取消</button>
+      <button type="button" onclick="saveEdit()" style="padding:8px 16px;border:none;background:#C27956;color:#fff;border-radius:8px;font-weight:600;">儲存</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
